@@ -1,0 +1,12 @@
+# Never commit survey microdata or anything built from it
+*.DTA
+*.dta
+*.rds
+*.sav
+data/
+pooled/
+*IR[0-9]*
+*AR[0-9]*
+.Rhistory
+.RData
+__pycache__/
