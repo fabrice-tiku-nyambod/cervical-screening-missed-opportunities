@@ -17,7 +17,7 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 B = r"C:/Users/tikuf/Desktop/DHS/papers/02_cervical-screening"
-MS, TB, OUT = B + "/manuscript", B + "/out/tables", B + "/manuscript"
+MS, TB, OUT = B + "/manuscript/src", B + "/out/tables", B + "/manuscript"
 FONT, SIZE = "Times New Roman", Pt(12)
 
 
@@ -66,9 +66,12 @@ def sub(doc, text):
 
 
 def body(doc, text):
+    """Render a paragraph, turning **inline bold** into bold runs."""
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(8)
-    run(p, text)
+    for i, part in enumerate(re.split(r"\*\*([^*]+)\*\*", text)):
+        if part:
+            run(p, part, bold=(i % 2 == 1))
     return p
 
 
@@ -145,6 +148,8 @@ def read_md(name):
             flush(); out.append(("h1", t[2:].strip()))
         elif t.startswith("---"):
             flush()
+        elif re.fullmatch(r"\*\*[^*]+\*\*", t.strip()):
+            flush(); out.append(("h2", t.strip().strip("*")))
         else:
             buf.append(t.strip())
     flush()
@@ -174,9 +179,10 @@ def main():
     run(p, "Missed opportunities for cervical cancer screening: an analysis of "
            "16 Demographic and Health Surveys from 15 sub-Saharan African "
            "countries", bold=True, size=Pt(14))
-    for line in ["Fabrice T. Nyambod", "",
-                 "Johns Hopkins Bloomberg School of Public Health, Baltimore, MD, USA",
-                 "", "Correspondence: ntiku2@jh.edu"]:
+    for line in ["Fabrice T. Nyambod, ORCID 0009-0006-6592-2673", "",
+                 "Johns Hopkins Bloomberg School of Public Health, Baltimore, MD, United States of America",
+                 "", "Correspondence: ntiku2@jh.edu",
+                 "615 N. Wolfe Street, Baltimore, MD 21205, United States of America"]:
         q = doc.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
         q.paragraph_format.space_after = Pt(4)
         run(q, line)
@@ -214,6 +220,10 @@ def main():
          "Table 4. Prevalence ratios for ever being screened, pooled across 16 "
          "surveys, women aged 30-49 years",
          [2.0, 1.5, 0.8, 1.5, 0.8]),
+        ("table5_reallocation.csv",
+         "Table 5. Coverage among women aged 30-49 years after reallocating "
+         "tests already performed to women in that age band",
+         [1.6, 1.5, 1.4, 1.4, 1.0]),
     ]
     for fn, cap, widths in specs:
         rows = read_csv(fn)
