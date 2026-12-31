@@ -180,11 +180,20 @@ def main():
            "16 Demographic and Health Surveys from 15 sub-Saharan African "
            "countries", bold=True, size=Pt(14))
     AUTHORS = [("Fabrice T. Nyambod", "1"),
-               ("Asongazie Collins Akendung", "2")]
+               ("Asongazie Collins Akendung", "2"),
+               ("Sunday Eze", "3"),
+               ("January G. Msemakweli", "4")]
     AFFIL = [("1", "Johns Hopkins Bloomberg School of Public Health, "
                    "Baltimore, MD, United States of America"),
              ("2", "Department for Health Sciences, St Mary's University, "
-                   "Twickenham, London, United Kingdom")]
+                   "Twickenham, London, United Kingdom"),
+             ("3", "School-wide MPH, Johns Hopkins Bloomberg School of "
+                   "Public Health, Baltimore, MD, United States of America"),
+             ("4", "Department of Epidemiology, Johns Hopkins Bloomberg "
+                   "School of Public Health, Baltimore, MD, "
+                   "United States of America")]
+    ORCIDS = [("Fabrice T. Nyambod", "0009-0006-6592-2673"),
+              ("January G. Msemakweli", "0009-0007-6743-8479")]
 
     q = doc.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
     q.paragraph_format.space_after = Pt(12)
@@ -202,7 +211,7 @@ def main():
 
     for line in ["", "Correspondence: Fabrice T. Nyambod, ntiku2@jh.edu",
                  "615 N. Wolfe Street, Baltimore, MD 21205, United States of America",
-                 "", "ORCID: Fabrice T. Nyambod 0009-0006-6592-2673"]:
+                 "", "ORCID: " + "; ".join(f"{n} {o}" for n, o in ORCIDS)]:
         q = doc.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
         q.paragraph_format.space_after = Pt(4)
         run(q, line)

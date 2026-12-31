@@ -110,6 +110,13 @@ Maryland, United States of America (ORCID
 Asongazie Collins Akendung, Department for Health Sciences, St Mary's
 University, Twickenham, London, United Kingdom.
 
+Sunday Eze, School-wide MPH, Johns Hopkins Bloomberg School of Public Health,
+Baltimore, Maryland, United States of America.
+
+January G. Msemakweli, Department of Epidemiology, Johns Hopkins Bloomberg
+School of Public Health, Baltimore, Maryland, United States of America (ORCID
+[0009-0007-6743-8479](https://orcid.org/0009-0007-6743-8479)).
+
 ## Citation
 
 Archived at Zenodo. Cite the concept DOI, which always resolves to the latest

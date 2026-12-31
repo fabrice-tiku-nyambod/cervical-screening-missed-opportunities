@@ -15,9 +15,12 @@ from docx import Document
 DOCX = Path(__file__).resolve().parents[1] / "manuscript" / \
     "Manuscript_cervical_screening.docx"
 
-AUTHORS = ["Fabrice T. Nyambod", "Asongazie Collins Akendung"]
+AUTHORS = ["Fabrice T. Nyambod", "Asongazie Collins Akendung",
+           "Sunday Eze", "January G. Msemakweli"]
 AFFIL = ["Johns Hopkins Bloomberg School of Public Health",
-         "Department for Health Sciences, St Mary's University"]
+         "Department for Health Sciences, St Mary's University",
+         "School-wide MPH, Johns Hopkins Bloomberg",
+         "Department of Epidemiology, Johns Hopkins Bloomberg"]
 
 NUM_HEAD = re.compile(r"^\d+\.\s+(abstract|introduction|methods|results|"
                       r"discussion|declarations|references)$", re.I)
@@ -80,10 +83,12 @@ def main():
         ("references <= 50", len(refs) <= 50, len(refs)),
         ("every reference cited", not uncited, uncited or "all"),
         ("citations ascending", order_ok, f"1-{seen}"),
-        ("both authors on title page",
+        ("every author on title page",
          all(a in joined for a in AUTHORS), len(AUTHORS)),
-        ("both affiliations present",
+        ("every affiliation present",
          all(a in joined for a in AFFIL), len(AFFIL)),
+        ("no affiliation outstanding", "PENDING" not in joined,
+         "affiliation 3" if "PENDING" in joined else ""),
         ("no singular 'the author'",
          not re.search(r"\b[Tt]he author\b(?!s)", joined), ""),
         ("no markdown artifacts", "**" not in joined, ""),
