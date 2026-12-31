@@ -76,7 +76,7 @@ ITEMS = [
  ("21","Discussion: generalisability","Discuss the generalisability of the results",
   "Discussion: 15 countries spanning coverage from under 1% to over 60%"),
  ("22","Other: funding","Give the source of funding and the role of the funders",
-  "Declarations: Funding. No specific funding; author had full control of all primary data"),
+  "Declarations: Funding. No specific funding; authors had full control of all primary data"),
 ]
 
 

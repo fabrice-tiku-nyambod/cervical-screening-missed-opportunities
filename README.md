@@ -16,13 +16,15 @@ This pipeline separates the two across 16 Demographic and Health Surveys from
 15 countries, covering 258,422 women aged 15-49 years surveyed between 2013 and
 2023.
 
-It also ranks women twice, by household wealth and by a count of four cervical
-cancer risk factors, so that the allocation of screening by economic position
-and by clinical need can be compared in the same populations.
+It also tests whether screening reached the women it is intended to reach,
+against age, which defines the World Health Organization target, HIV serostatus
+in the four surveys carrying linked biomarkers, and four recognized cervical
+cancer risk factors, and estimates coverage after reallocating the tests
+already performed.
 
 ## Surveys
 
-Benin 2017-18, Burkina Faso 2021, Cameroon 2018, Cote d'Ivoire 2021, Gabon
+Benin 2017-18, Burkina Faso 2021, Cameroon 2018, Côte d'Ivoire 2021, Gabon
 2019-21, Ghana 2022, Kenya 2014, Kenya 2022, Lesotho 2023, Madagascar 2021,
 Mauritania 2019-21, Mozambique 2022-23, Namibia 2013, Senegal 2023, Tanzania
 2022, Zimbabwe 2015.
@@ -45,7 +47,7 @@ R/01_build.R           build the Cameroon analysis file
 R/02_analysis.R        Cameroon cascade, contact, sensitivity analyses
 R/03_concentration.R   concentration indices and conversion scenarios
 R/04_mechanism.R       risk and screening across the wealth distribution
-R/10_pool_extract.R    extract and harmonise all 16 surveys
+R/10_pool_extract.R    extract and harmonize all 16 surveys
 R/11_pool_analysis.R   pooled coverage, concentration indices, contact
 R/12_pool_models.R     pooled Poisson models with survey fixed effects
 R/13_slope_index.R     slope and relative indices of inequality
@@ -54,7 +56,12 @@ R/25_figure1_v3.R      figure 1
 R/23_figure2.R         figure 2 (supplementary)
 R/24_figure3.R         figure 3 (supplementary)
 R/30_tables.R          manuscript tables
+R/15_targeting.R       targeting against age and risk factors
+R/17_hiv_priority.R    screening by HIV serostatus, four linked surveys
+R/16_misallocation.R   reallocation counterfactual
 R/31_build_docx.py     assemble the manuscript
+R/34_strobe.py         STROBE checklist
+R/35_check.py          pre-submission checks on the built manuscript
 ```
 
 Scripts numbered `20`-`22` are superseded figure drafts, kept for provenance.
@@ -82,7 +89,7 @@ countries.
 
 **Concentration index.** Estimated from the weighted fractional rank, with
 standard errors from the convenient covariance regression fitted under the
-survey design. The Wagstaff normalisation is reported because the outcome is
+survey design. The Wagstaff normalization is reported because the outcome is
 binary.
 
 **Both scales.** Relative measures become unstable where coverage approaches
@@ -94,8 +101,24 @@ index throughout.
 contact coverage held at its observed level. These describe converting contacts
 that already happen, not extending services to women who never present.
 
-## Licence
+## Authors
 
-Code is released under the MIT licence. Derived estimates are released under
+Fabrice T. Nyambod, Johns Hopkins Bloomberg School of Public Health, Baltimore,
+Maryland, United States of America (ORCID
+[0009-0006-6592-2673](https://orcid.org/0009-0006-6592-2673)).
+
+Asongazie Collins Akendung, Department for Health Sciences, St Mary's
+University, Twickenham, London, United Kingdom.
+
+## Citation
+
+Archived at Zenodo. Cite the concept DOI, which always resolves to the latest
+version:
+
+> https://doi.org/10.5281/zenodo.25772803
+
+## License
+
+Code is released under the MIT license. Derived estimates are released under
 CC BY 4.0. Neither covers the underlying survey data, which remain subject to
 the DHS Program's terms of use.

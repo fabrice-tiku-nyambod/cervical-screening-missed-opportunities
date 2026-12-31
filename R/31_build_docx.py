@@ -179,10 +179,30 @@ def main():
     run(p, "Missed opportunities for cervical cancer screening: an analysis of "
            "16 Demographic and Health Surveys from 15 sub-Saharan African "
            "countries", bold=True, size=Pt(14))
-    for line in ["Fabrice T. Nyambod, ORCID 0009-0006-6592-2673", "",
-                 "Johns Hopkins Bloomberg School of Public Health, Baltimore, MD, United States of America",
-                 "", "Correspondence: ntiku2@jh.edu",
-                 "615 N. Wolfe Street, Baltimore, MD 21205, United States of America"]:
+    AUTHORS = [("Fabrice T. Nyambod", "1"),
+               ("Asongazie Collins Akendung", "2")]
+    AFFIL = [("1", "Johns Hopkins Bloomberg School of Public Health, "
+                   "Baltimore, MD, United States of America"),
+             ("2", "Department for Health Sciences, St Mary's University, "
+                   "Twickenham, London, United Kingdom")]
+
+    q = doc.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    q.paragraph_format.space_after = Pt(12)
+    for i, (name, mark) in enumerate(AUTHORS):
+        if i:
+            run(q, "; ")
+        run(q, name)
+        run(q, mark).font.superscript = True
+
+    for mark, aff in AFFIL:
+        q = doc.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        q.paragraph_format.space_after = Pt(4)
+        run(q, mark).font.superscript = True
+        run(q, aff)
+
+    for line in ["", "Correspondence: Fabrice T. Nyambod, ntiku2@jh.edu",
+                 "615 N. Wolfe Street, Baltimore, MD 21205, United States of America",
+                 "", "ORCID: Fabrice T. Nyambod 0009-0006-6592-2673"]:
         q = doc.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
         q.paragraph_format.space_after = Pt(4)
         run(q, line)
